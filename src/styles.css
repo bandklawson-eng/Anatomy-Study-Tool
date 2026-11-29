@@ -365,3 +365,11 @@ select { height: 36px; border-radius: 10px; border: 1px solid var(--line2); back
 }
 
 .notice { padding: 10px 12px; border-radius: 10px; background: rgba(255, 196, 87, 0.1); border: 1px solid rgba(255, 196, 87, 0.3); font-size: 14px; }
+
+/* contraction animation */
+.contraction .motion-list { display: grid; gap: 3px; margin-bottom: 8px; }
+.contraction .motion-row { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+.contraction-controls { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.contraction-controls .readout { margin-left: auto; font-variant-numeric: tabular-nums; font-weight: 600; min-width: 4ch; text-align: right; }
+.contraction-slider { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.contraction-slider input { flex: 1; min-width: 0; accent-color: var(--accent); }

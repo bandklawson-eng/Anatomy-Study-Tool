@@ -7,6 +7,7 @@ import {
 } from '../state';
 import { Icon } from './icons';
 import { revealInTree } from './Sidebar';
+import { ContractionSection } from '../kinematics/ContractionPanel';
 
 function useArticle(atlas: Atlas, d: number | undefined): Article | null | undefined {
   const [art, setArt] = useState<Article | null | undefined>(undefined);
@@ -226,6 +227,8 @@ function ItemCard({ atlas, id, pins }: { atlas: Atlas; id: number; pins: number[
           {branchText && <div class="fact"><div class="k">Branches</div>{branchText}</div>}
           {!mf && courseText && key !== 'bones' && <div class="fact"><div class="k">Structure</div>{courseText}</div>}
         </div>
+
+        <ContractionSection atlas={atlas} id={id} />
 
         {mAtt.length > 0 && (
           <div class="sect">
