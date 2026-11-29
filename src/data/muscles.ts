@@ -287,6 +287,16 @@ function toFacts(r: Row): MuscleFacts {
  * ancestor groups (nearest first), so that heads and parts fall back to the whole muscle.
  */
 export function muscleFacts(names: string[]): { facts: MuscleFacts; matched: string } | null {
+  for (const t of muscleKeyCandidates(names)) {
+    const r = INDEX.get(t);
+    if (r) return { facts: toFacts(r), matched: t };
+  }
+  return null;
+}
+
+/** Normalised keys to try for a muscle, most specific first (heads and parts fall back to the muscle). */
+export function muscleKeyCandidates(names: string[]): string[] {
+  const out: string[] = [];
   for (const raw of names) {
     const n = norm(raw);
     const tries = [
@@ -299,12 +309,9 @@ export function muscleFacts(names: string[]): { facts: MuscleFacts; matched: str
       n.replace(/^(levatores) (longi|breves) costarum$/, 'levatores costarum'),
       n.replace(/^(orbital|palpebral) part of /, ''),
     ];
-    for (const t of tries) {
-      const r = INDEX.get(t);
-      if (r) return { facts: toFacts(r), matched: t };
-    }
+    for (const t of tries) if (!out.includes(t)) out.push(t);
   }
-  return null;
+  return out;
 }
 
 export function allMuscleKeys(): string[] {

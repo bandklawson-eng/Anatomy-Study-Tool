@@ -17,6 +17,11 @@ or instructor. Not for diagnosis or treatment.
   or two-finger drag to pan. The Layers panel turns systems on and off; the Dissect slider peels
   from skin to skeleton. Search finds structures by English or Latin name.
   Keyboard: F focus, H hide, I isolate, X X-ray, Esc clear.
+- **Contraction**: select a muscle and press "Play contraction" in its card. The muscle shortens,
+  thickens and glows while the bones it moves turn at the joint (about 80 limb, jaw and eye
+  muscles, such as the biceps bending the elbow and supinating the forearm). Pause, scrub from
+  relaxed to contracted, slow it down, or make the bones see-through. Other muscles show their
+  belly shortening without joint movement.
 - **Physiology**: animated lessons (the heart's cardiac cycle and blood flow first).
 - **Study**: flashcards with spaced repetition and quizzes, including "find it on the model".
 - **Male / Female**: the switch in the top bar shows the male or the female body. Search, layers,
@@ -79,6 +84,14 @@ Recorded here so they can be revisited.
    structures are flagged `sx: 'm'` and female ones `sx: 'f'` in `meta.json`; the app hides the
    other set. The pelvic part of the ovarian vessels and the female urethra are simplified drawings
    and say so in their descriptions. The bony pelvis stays the male one.
+
+10. **Muscle contraction is animated with a light skeleton rig, not a physics simulation.** Joint
+    centres and axes come from the atlas landmarks (heads of the humerus and femur, epicondyles,
+    malleoli, radial and ulnar heads). Each muscle's movement is written out in
+    `src/kinematics/motions.ts` as joint angles from a relaxed to a contracted pose, using its main
+    textbook action. The muscle mesh is bent in the shader: every vertex follows the bone it lies
+    closest to (blended where the muscle crosses the joint), and the belly shortens and widens
+    roughly at constant volume. Finger and toe joints, the scapula and the spine are not moved.
 
 ## Known gaps in the open atlas
 
